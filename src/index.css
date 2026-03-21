@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-fira: "Fira Code", monospace;
+  --color-primary: #14B8A6; /* Teal 500 */
+  --color-secondary: #06B6D4; /* Cyan 500 */
+}
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 font-inter antialiased selection:bg-teal-200 selection:text-teal-900 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-slate-100 shadow-xl shadow-slate-200/50;
+  }
+  
+  .glass-card {
+    @apply bg-white border border-slate-100 shadow-lg shadow-slate-200/50 rounded-xl transition-all hover:-translate-y-1 hover:shadow-teal-500/10 hover:border-teal-100;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-cyan-500;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom Cursor Base */
+* {
+  cursor: none !important;
+}
