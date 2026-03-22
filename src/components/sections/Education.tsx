@@ -50,29 +50,7 @@ export const Education = () => {
             />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-16 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xl shadow-teal-500/5 relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-bl-full -z-10" />
 
-            <div className="flex items-center gap-4 mb-6">
-              <div className="p-3 bg-teal-50 text-teal-600 rounded-xl">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-800">Additional Training</h3>
-            </div>
-
-            <div className="border-l-2 border-teal-200 pl-6 ml-4">
-              <h4 className="font-bold text-slate-900 text-lg">Java & MySQL: Application Development</h4>
-              <p className="text-slate-500 font-medium text-sm mt-1 mb-3">Lovely Professional University | Jun 2025 – Jul 2025</p>
-              <p className="text-slate-600 leading-relaxed text-sm">
-                Completed end-to-end desktop app training; built 5+ CRUD applications; created Smart Expense Tracker with 6+ module MVC architecture.
-              </p>
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>

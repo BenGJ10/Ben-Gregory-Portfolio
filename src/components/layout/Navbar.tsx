@@ -33,14 +33,14 @@ export const Navbar = () => {
   return (
     <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass py-3' : 'bg-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="font-fira text-2xl md:text-3xl font-black tracking-tight text-slate-800 flex items-center group cursor-pointer" aria-label="Home">
-          <span className="text-slate-400 font-medium tracking-normal overflow-hidden max-w-0 opacity-0 group-hover:max-w-[2rem] group-hover:opacity-100 group-hover:mr-1 transition-all duration-300 ease-out">
+        <a href="#" className="font-fira text-3xl md:text-5xl font-black tracking-tighter text-slate-800 flex items-center group cursor-pointer" aria-label="Home">
+          <span className="text-slate-400 font-medium tracking-normal overflow-hidden max-w-0 opacity-0 group-hover:max-w-[3rem] group-hover:opacity-100 group-hover:mr-2 transition-all duration-300 ease-out text-2xl md:text-4xl">
             ~/
           </span>
-          <span className="transition-colors duration-300 group-hover:text-teal-700">G</span>
-          <span className="text-teal-500 transition-colors duration-300 group-hover:text-cyan-500">J</span>
+          <span className="transition-colors duration-300 group-hover:text-teal-700 drop-shadow-sm">G</span>
+          <span className="text-teal-500 transition-colors duration-300 group-hover:text-cyan-500 drop-shadow-sm">J</span>
           <motion.div
-            className="w-2 h-6 md:h-7 bg-teal-500 ml-1.5"
+            className="w-2.5 h-7 md:h-10 bg-teal-500 ml-2 shadow-sm"
             animate={{ opacity: [1, 1, 0, 0, 1] }}
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
           />

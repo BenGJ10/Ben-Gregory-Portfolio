@@ -77,7 +77,7 @@ export const About = () => {
               />
               <HighlightCard
                 icon={<Brain className="w-6 h-6 text-purple-600" />}
-                title="ML & Data"
+                title="AI & ML"
               />
             </div>
           </motion.div>

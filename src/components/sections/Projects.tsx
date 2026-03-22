@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Folder } from 'lucide-react';
+import { Github, Lock, Cloud, Activity, Wallet, FileSearch, Leaf, Plane, Shield, Server, Layers, GraduationCap, Coffee } from 'lucide-react';
 
 const PROJECTS = [
   {
     id: 1,
-    title: 'Incrypt - Secure Notes',
+    title: 'Incrypt',
     date: 'Mar 2026',
     category: 'Backend / CloudOps',
     tags: ['Spring Boot', 'Spring Security', 'JWT', 'OAuth2', 'Beanstalk', 'RDS', 'ALB'],
-    description: 'Production-grade secure notes backend with stateless JWT auth, BCrypt hashing, CSRF protection, and role-based access control, deployed on AWS Beanstalk and RDS.',
+    description: 'Scalable, secure Spring Boot notes app with stateless JWT authentication, BCrypt hashing, CSRF protection, and MFA; deployed on AWS Elastic Beanstalk and RDS for high availability.',
     github: 'https://github.com/BenGJ10/Incrypt',
     live: 'http://incrypt-frontend.s3-website.ap-south-1.amazonaws.com/',
-    color: 'from-emerald-400 to-teal-500'
+    color: 'from-emerald-400 to-teal-500',
+    icon: Lock
   },
   {
     id: 2,
@@ -20,21 +21,23 @@ const PROJECTS = [
     date: 'Feb 2026',
     category: 'Backend / CloudOps',
     tags: ['Python', 'AWS SAM', 'Lambda', 'API Gateway', 'DynamoDB', 'Cognito'],
-    description: 'Fully serverless task management app with zero server maintenance, infrastructure as code via AWS SAM, and secure Cognito authentication.',
-    github: 'https://github.com/BenGJ10/TaskFlow-Serverless',
+    description: 'Fully serverless task management application built AWS Lambda, API Gateway, and DynamoDB, with secure authentication via Cognito, eliminating server maintenance while ensuring scalability.',
+    github: 'https://github.com/BenGJ10/TaskFlow-Lambda-Serverless',
     live: '#',
-    color: 'from-blue-400 to-cyan-500'
+    color: 'from-blue-400 to-cyan-500',
+    icon: Cloud
   },
   {
     id: 3,
-    title: 'HealthLetter Assistant',
+    title: 'HealthLetter AI',
     date: 'Sep 2025',
     category: 'AI & ML',
     tags: ['Agentic AI', 'SaaS', 'FastAPI', 'Next.js', 'OpenAI'],
     description: 'A SaaS platform empowering healthcare professionals with AI-driven tools. Transforms raw consultation notes into structured clinical summaries, care plans, and patient emails using OpenAI GPT-5.',
     github: 'https://github.com/BenGJ10/Healthcare-Consultation-Agent',
     live: '#',
-    color: 'from-emerald-400 to-teal-500'
+    color: 'from-emerald-400 to-teal-500',
+    icon: Activity
   },
   {
     id: 4,
@@ -42,21 +45,23 @@ const PROJECTS = [
     date: 'Aug 2025',
     category: 'Backend / CloudOps',
     tags: ['Java', 'JavaFX', 'MySQL', 'JDBC', 'MVC', 'Maven'],
-    description: 'Desktop financial management system with MVC architecture, income/expense/budget modules, real-time dashboard, and normalized MySQL schema.',
+    description: 'Desktop finance manager built with JavaFX (MVC), featuring income, expense, and budget modules, a real-time dashboard, and a normalized MySQL database with JDBC and Maven.',
     github: 'https://github.com/BenGJ10/Smart-Expense-Tracker',
     live: '#',
-    color: 'from-purple-400 to-indigo-500'
+    color: 'from-purple-400 to-indigo-500',
+    icon: Wallet
   },
   {
     id: 5,
-    title: 'Contextual JD Matcher ~ RAG',
+    title: 'Job Description RAG Pipeline',
     date: 'Aug 2025',
     category: 'AI & ML',
-    tags: ['NLP', 'RAG', 'ChromaDB', 'Gemini'],
+    tags: ['Python', 'FastAPI', 'NLP', 'RAG', 'ChromaDB', 'Gemini'],
     description: 'Modular backend for automated resume-to-job description matching using semantic embeddings, skill extraction, and RAG. Integrates Google Gemini for semantic evaluation and skill extraction.',
     github: 'https://github.com/BenGJ10/',
     live: 'https://github.com/BenGJ10/Contextual-Job-Description-Matcher',
-    color: 'from-blue-400 to-cyan-500'
+    color: 'from-blue-400 to-cyan-500',
+    icon: FileSearch
   },
   {
     id: 6,
@@ -67,29 +72,32 @@ const PROJECTS = [
     description: 'Built a Convolutional Neural Network (CNN) for early detection of plant diseases from leaf images. Features data preprocessing, dropout/dense layers, and achieved 85%+ test accuracy.',
     github: 'https://github.com/BenGJ10/Plant-Disease-Detection-using-CNN',
     live: '#',
-    color: 'from-purple-400 to-indigo-500'
+    color: 'from-purple-400 to-indigo-500',
+    icon: Leaf
   },
   {
     id: 7,
-    title: 'Visa Prediction ~ MLOps',
+    title: 'Visa Prediction System',
     date: 'Aug 2025',
     category: 'AI & ML',
-    tags: ['Machine Learning', 'MLOps', 'EC2', 'S3', 'ECR', 'Docker'],
+    tags: ['MLOps', 'S3', 'ECR', 'EC2', 'Docker', 'Flask'],
     description: 'End-to-end ML system to predict US visa approval outcomes. Features full ETL pipeline, data drift detection with Evidently, and containerized deployment with GitHub Actions.',
     github: 'https://github.com/BenGJ10/US-Visa-Approval-Prediction-MLOps',
     live: '#',
-    color: 'from-orange-400 to-red-500'
+    color: 'from-orange-400 to-red-500',
+    icon: Plane
   },
   {
     id: 8,
-    title: 'Network Security ~ MLOps',
+    title: 'Network Security System',
     date: 'Jun 2025',
     category: 'AI & ML',
-    tags: ['Machine Learning', 'MLOps', 'Docker', 'S3', 'ECR', 'Flask'],
+    tags: ['MLOps', 'S3', 'ECR', 'EC2', 'Docker', 'Flask'],
     description: 'URL security analysis tool to detect phishing and malicious links. Features complete ETL pipeline with KNN imputation, model training with various ML models, and CI/CD deployment.',
     github: 'https://github.com/BenGJ10/Network-Security-System-MLOps',
     live: '#',
-    color: 'from-pink-400 to-rose-500'
+    color: 'from-pink-400 to-rose-500',
+    icon: Shield
   },
   {
     id: 9,
@@ -100,7 +108,8 @@ const PROJECTS = [
     description: 'A repository containing all essential backend engineering tools, concepts, and hands-on resources for mastering backend dev.',
     github: 'https://github.com/BenGJ10/Backend-Systems-Mastery',
     live: '#',
-    color: 'from-slate-600 to-slate-800'
+    color: 'from-slate-600 to-slate-800',
+    icon: Server
   },
   {
     id: 10,
@@ -111,7 +120,8 @@ const PROJECTS = [
     description: 'Comprehensive notes covering Low Level Design and High Level Design concepts.',
     github: 'https://github.com/BenGJ10/System-Design-Principles',
     live: '#',
-    color: 'from-indigo-500 to-purple-600'
+    color: 'from-indigo-500 to-purple-600',
+    icon: Layers
   },
   {
     id: 11,
@@ -122,7 +132,8 @@ const PROJECTS = [
     description: 'A comprehensive guide containing notes regarding core CS subjects to ace technical interviews for CS roles.',
     github: 'https://github.com/BenGJ10/Placement-Preparation',
     live: '#',
-    color: 'from-teal-600 to-cyan-700'
+    color: 'from-teal-600 to-cyan-700',
+    icon: GraduationCap
   },
   {
     id: 12,
@@ -133,7 +144,8 @@ const PROJECTS = [
     description: 'Refurbishing my Java skills in-order to master Java Spring Boot and Backend Systems.',
     github: 'https://github.com/BenGJ10/Java-Backend-Mastery',
     live: '#',
-    color: 'from-amber-500 to-orange-600'
+    color: 'from-amber-500 to-orange-600',
+    icon: Coffee
   }
 ];
 
@@ -194,7 +206,7 @@ export const Projects = () => {
                 <div className="p-6 sm:p-8 flex flex-col h-full">
                   <div className="flex justify-between items-start mb-5">
                     <div className={`p-3.5 rounded-xl bg-gradient-to-br ${project.color} text-white shadow-lg`}>
-                      <Folder size={24} />
+                      <project.icon size={24} />
                     </div>
                     <span className="text-xs font-bold px-3 py-1.5 bg-slate-100 text-slate-600 rounded-full border border-slate-200">
                       {project.date}

@@ -6,19 +6,22 @@ const AWS_CERTS = [
     title: 'AWS Certified Developer Associate',
     code: '(DVA-C02)',
     validTill: 'Feb 2029',
-    verifyLink: 'https://drive.google.com/file/d/1PTnAtOSI5P8NOc7M9E2zzQbmtf6GYMTv/view?usp=drive_link'
+    verifyLink: 'https://drive.google.com/file/d/1PTnAtOSI5P8NOc7M9E2zzQbmtf6GYMTv/view?usp=drive_link',
+    logo: 'https://images.credly.com/size/340x340/images/b9feab85-1a43-4f6c-99a5-631b88d5461b/image.png'
   },
   {
     title: 'AWS Certified Solutions Architect',
     code: '(SAA-C03)',
     validTill: 'Dec 2028',
-    verifyLink: 'https://drive.google.com/file/d/1Y9vxnJuwXrEo3BMAVtIR8sH2IX36sjT7/view?usp=drive_link'
+    verifyLink: 'https://drive.google.com/file/d/1Y9vxnJuwXrEo3BMAVtIR8sH2IX36sjT7/view?usp=drive_link',
+    logo: 'https://images.credly.com/size/340x340/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png'
   },
   {
     title: 'AWS Certified Cloud Practitioner',
     code: '(CLF-C02)',
     validTill: 'Aug 2028',
-    verifyLink: 'https://drive.google.com/file/d/1MRCde7_ejOAy8VyXp_Q8EYM0kwjh_QUv/view?usp=drive_link'
+    verifyLink: 'https://drive.google.com/file/d/1MRCde7_ejOAy8VyXp_Q8EYM0kwjh_QUv/view?usp=drive_link',
+    logo: 'https://images.credly.com/size/340x340/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png'
   }
 ];
 
@@ -60,7 +63,7 @@ export const Certifications = () => {
 
                 <div className="flex items-start justify-between mb-6">
                   <div className="p-3 bg-slate-50 border border-slate-100 rounded-xl shadow-sm">
-                    <img src="https://skillicons.dev/icons?i=aws" alt="AWS" className="w-10 h-10 drop-shadow-sm" />
+                    <img src={cert.logo} alt={cert.title} className="w-12 h-12 object-contain drop-shadow-sm" />
                   </div>
                   <span className="flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 shadow-sm">
                     Active <ShieldCheck size={14} className="ml-1" />
@@ -97,8 +100,8 @@ export const Certifications = () => {
             </div>
             <div className="space-y-4">
               <CertCard title="Machine Learning Specialization" issuer="Stanford University" />
-              <CertCard title="Intro to Large Language Models" issuer="NPTEL" />
-              <CertCard title="Intro to Machine Learning" issuer="NPTEL" badge="Top 5% All India Rank 🏅" />
+              <CertCard title="Introduction to Large Language Models" issuer="NPTEL" />
+              <CertCard title="Introduction to Machine Learning" issuer="NPTEL" badge="Top 5% All India Rank 🏅" />
             </div>
           </motion.div>
 
