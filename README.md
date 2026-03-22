@@ -1,32 +1,76 @@
-# Ben Gregory John Portfolio
+# Ben Gregory John — Portfolio
 
-A responsive single-page application built with React, TypeScript, and Three.js.
+A production-grade, responsive portfolio application showcasing backend engineering, cloud architecture, and scalable system design projects. Built with modern frontend technologies and deployed on AWS with a globally distributed architecture.
 
-**Check it out at**: **[Ben Gregory John](http://bengregoryjohn.s3-website.ap-south-1.amazonaws.com/)**
+**Live URL:** [**bengregoryjohn.in**](https://bengregoryjohn.in)
 
+---
+
+## Overview
+
+This portfolio is designed to reflect a strong focus on **backend systems, cloud-native development, and scalable architecture**. It highlights real-world projects, technical depth, and engineering principles, while maintaining a clean, performant, and interactive user experience.
+
+---
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| UI Framework | React (functional components + hooks) |
-| Build Tool | Vite |
-| Styling | Tailwind CSS |
-| 3D Graphics | Three.js + React Three Fiber |
-| Animation | Framer Motion |
-| Language | TypeScript |
+| Layer        | Technology                           |
+| ------------ | ------------------------------------ |
+| UI Framework | React (Functional Components, Hooks) |
+| Language     | TypeScript                           |
+| Build Tool   | Vite                                 |
+| Styling      | Tailwind CSS                         |
+| Animation    | Framer Motion                        |
+| 3D Rendering | Three.js with React Three Fiber      |
+
+---
+
+## Architecture & Deployment
+
+The application is deployed using a **scalable and cost-efficient AWS architecture**:
+
+* **Amazon S3** – Static asset hosting
+* **Amazon CloudFront** – CDN for global content delivery and low latency
+* **Amazon Route 53** – Domain management and DNS routing
+
+This setup ensures high availability, fast load times, and reliable global access.
+
+---
+
+## Features
+
+* Fully responsive, single-page application
+
+* Smooth animations and interactive UI using Framer Motion
+
+* 3D elements integrated with Three.js for enhanced visual experience
+
+* Modular and maintainable component-based architecture
+
+* Optimized build and asset delivery via Vite and CloudFront
+
+---
 
 ## Project Structure
 
 ```
 src/
-├── components/       # Section components (Skills, Projects, Certifications)
-└── data/             # Content and configuration separated from presentation logic
+├── components/       # Reusable UI sections (Skills, Projects, Certifications, etc.)
+├── data/             # Centralized content and configuration
+├── assets/           # Static assets
+├── hooks/            # Custom React hooks
+└── utils/            # Helper functions
 ```
 
-## Getting Started
+---
 
-**Prerequisites:** Node.js
+## Local Development
+
+### Prerequisites
+
+* Node.js (v16 or higher)
+
+### Setup
 
 ```bash
 # Install dependencies
@@ -36,10 +80,40 @@ npm install
 npm run dev
 ```
 
-## Deployment
+The application will be available at `http://localhost:5173`.
+
+---
+
+## Build & Deployment
 
 ```bash
+# Create production build
 npm run build
 ```
 
-Outputs static assets to `dist/`, ready for deployment to any static host (e.g., AWS S3, Vercel, Netlify).
+The optimized static assets are generated in the `dist/` directory and can be deployed to any static hosting platform.
+
+---
+
+## Engineering Focus
+
+This portfolio emphasizes:
+
+* Scalable system design thinking
+* Clean and maintainable code structure
+* Performance optimization and efficient asset delivery
+* Cloud-native deployment practices on AWS
+
+---
+
+## Contact
+
+**Ben Gregory John**
+Backend Systems Engineer | Cloud & Distributed Systems
+
+* Website: [bengregoryjohn.in](https://bengregoryjohn.in)
+
+* Email: [bengregoryjohn2005@gmail.com](mailto:bengregoryjohn2005@gmail.com)
+
+
+---
