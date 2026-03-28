@@ -57,26 +57,30 @@ export const Contact = () => {
             className="lg:col-span-7"
           >
             <form
+              action="https://formsubmit.co/bengj1015@gmail.com"
+              method="POST"
               className="bg-slate-800/50 backdrop-blur-md p-8 sm:p-10 rounded-3xl border border-slate-700 shadow-xl"
-              onSubmit={(e) => { e.preventDefault(); alert("Form submission handled here!"); }}
             >
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label className="block text-sm font-medium text-slate-400 mb-2">Name</label>
-                  <input type="text" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" placeholder="Your Name" required />
+                  <input type="text" name="name" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" placeholder="Your Name" required />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-400 mb-2">Email</label>
-                  <input type="email" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" placeholder="name@example.com" required />
+                  <input type="email" name="email" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" placeholder="name@example.com" required />
                 </div>
               </div>
               <div className="mb-6">
                 <label className="block text-sm font-medium text-slate-400 mb-2">Subject</label>
-                <input type="text" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors" placeholder="Project Discussion" required />
+                <input type="text" name="_subject" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors" placeholder="Project Discussion" required />
               </div>
               <div className="mb-8">
                 <label className="block text-sm font-medium text-slate-400 mb-2">Message</label>
-                <textarea rows={4} className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors resize-none" placeholder="Your message here..." required></textarea>
+                <textarea rows={4} name="message" className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors resize-none" placeholder="Your message here..." required></textarea>
               </div>
 
               <button type="submit" className="w-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-teal-500/25 transition-all active:scale-[0.98] group">

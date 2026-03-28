@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const SKILL_CATEGORIES = [
   { id: 'languages', label: 'Languages' },
   { id: 'backend', label: 'Backend Systems' },
-  { id: 'cloud', label: 'Cloud Services' },
+  { id: 'cloud', label: 'AWS Services' },
   { id: 'ai', label: 'AI & ML' },
   { id: 'tools', label: 'Tools' },
   { id: 'soft', label: 'Soft Skills' }
@@ -42,13 +42,11 @@ const SKILLS_DATA: Record<string, { name: string, iconUrl?: string }[]> = {
     { name: 'ALB', iconUrl: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/awselasticloadbalancing.svg' },
   ],
   ai: [
-    { name: 'Flask', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg' },
-    { name: 'Scikit-Learn', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg' },
-    { name: 'Pandas', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg' },
     { name: 'NumPy', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg' },
+    { name: 'Pandas', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg' },
+    { name: 'Scikit-Learn', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg' },
     { name: 'TensorFlow', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg' },
-    { name: 'Keras', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/keras/keras-original.svg' },
-    { name: 'PyTorch', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg' }
+    { name: 'Flask', iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg' },
   ],
   tools: [
     { name: 'Linux', iconUrl: 'https://skillicons.dev/icons?i=linux' },
