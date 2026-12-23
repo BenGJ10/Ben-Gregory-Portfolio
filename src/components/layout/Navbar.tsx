@@ -1,111 +1,144 @@
-import { useState, useEffect } from 'react';
-import { Download, Menu, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDown, Menu, X } from 'lucide-react';
+import { Monogram } from '../ui/Monogram';
+import { NAV_LINKS, PROFILE } from '../../data/profile';
 
-const NAV_LINKS = ['About', 'Skills', 'Projects', 'Certifications', 'Education', 'Contact'];
+function useActiveSection(ids: readonly string[]) {
+  const [active, setActive] = useState<string>('');
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [ids]);
+  return active;
+}
+
+const SECTION_IDS = NAV_LINKS.map((l) => l.id);
 
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [logoPlay, setLogoPlay] = useState(0);
+  const active = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-
-      const sections = NAV_LINKS.map(link => link.toLowerCase());
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
+
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass py-3' : 'bg-transparent py-5'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="font-fira text-3xl md:text-5xl font-black tracking-tighter text-slate-800 flex items-center group cursor-pointer" aria-label="Home">
-          <span className="text-slate-400 font-medium tracking-normal overflow-hidden max-w-0 opacity-0 group-hover:max-w-[3rem] group-hover:opacity-100 group-hover:mr-2 transition-all duration-300 ease-out text-2xl md:text-4xl">
-            ~/
-          </span>
-          <span className="transition-colors duration-300 group-hover:text-teal-700 drop-shadow-sm">G</span>
-          <span className="text-teal-500 transition-colors duration-300 group-hover:text-cyan-500 drop-shadow-sm">J</span>
-          <motion.div
-            className="w-2.5 h-7 md:h-10 bg-teal-500 ml-2 shadow-sm"
-            animate={{ opacity: [1, 1, 0, 0, 1] }}
-            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-          />
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled || open ? 'border-b border-rule bg-paper/85 backdrop-blur-md' : 'border-b border-transparent'
+      }`}
+    >
+      <div className="container-page flex h-16 items-center justify-between">
+        <a
+          href="#top"
+          onClick={() => setLogoPlay((n) => n + 1)}
+          className="group flex items-center gap-2.5 text-ink"
+          aria-label={`${PROFILE.name}, back to top`}
+        >
+          <Monogram playKey={logoPlay} className="h-10 w-10 transition-transform duration-300 group-hover:-translate-y-px" />
+          <span className="font-serif text-[19px] leading-none tracking-[-0.01em]">{PROFILE.name}</span>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-8">
-          <ul className="flex items-center space-x-6">
-            {NAV_LINKS.map((link) => (
-              <li key={link}>
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  className={`text-sm font-medium transition-colors hover:text-teal-500 relative ${activeSection === link.toLowerCase() ? 'text-teal-600' : 'text-slate-600'}`}
-                >
-                  {link}
-                  {activeSection === link.toLowerCase() && (
-                    <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-teal-500 rounded-full" />
-                  )}
-                </a>
-              </li>
-            ))}
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+          <ul className="flex items-center gap-6">
+            {NAV_LINKS.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative py-1 text-[13.5px] transition-colors duration-200 hover:text-ink ${isActive ? 'text-ink' : 'text-muted'}`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-dot"
+                        className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-forest"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <a
-            href="/Ben Gregory CV.pdf"
+            href={PROFILE.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-5 py-2 rounded-lg font-medium hover:shadow-lg hover:shadow-teal-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-ink px-4 py-1.5 text-[13px] font-medium text-ink transition-colors duration-200 hover:bg-ink hover:text-paper"
           >
-            <span>Resume</span>
-            <Download size={16} />
+            Resume
+            <ArrowDown size={14} className="transition-transform duration-300 group-hover:translate-y-0.5" />
           </a>
         </nav>
 
-        {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-slate-700 hover:text-teal-500 transition-colors"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          type="button"
+          className="-mr-2 p-2 text-ink lg:hidden"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
         </button>
       </div>
 
-      {/* Mobile Nav */}
-      <div className={`md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md shadow-xl transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-96 border-t border-slate-100' : 'max-h-0'}`}>
-        <div className="py-4 flex flex-col items-center space-y-4">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className={`font-medium ${activeSection === link.toLowerCase() ? 'text-teal-500' : 'text-slate-600 hover:text-teal-500'}`}
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link}
-            </a>
-          ))}
-          <a
-            href="/Ben Gregory CV.pdf"
-            target="_blank"
-            className="flex items-center space-x-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-8 py-2.5 rounded-lg font-medium shadow-md shadow-teal-500/20"
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="Mobile"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: '100dvh' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden bg-paper lg:hidden"
           >
-            <span>Download Resume</span>
-            <Download size={18} />
-          </a>
-        </div>
-      </div>
+            <ul className="container-page flex flex-col pt-6">
+              {NAV_LINKS.map((link, i) => (
+                <motion.li
+                  key={link.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 + i * 0.04 }}
+                  className="border-b border-rule"
+                >
+                  <a href={`#${link.id}`} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-4">
+                    <span className="font-serif text-3xl">{link.label}</span>
+                    <span className="label">{String(i + 1).padStart(2, '0')}</span>
+                  </a>
+                </motion.li>
+              ))}
+              <li className="pt-8">
+                <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper">
+                  Download resume <ArrowDown size={15} />
+                </a>
+              </li>
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
