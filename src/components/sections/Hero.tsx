@@ -1,102 +1,130 @@
 import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
-import React from 'react';
+import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
+import profileImg from '../../assets/bengregory.jpg';
+import { PROFILE, SOCIALS } from '../../data/profile';
+import { useGitHubStats } from '../../lib/useGitHubStats';
+import { BrandIcon } from '../ui/BrandIcon';
+import { PinnedPhoto, type PhotoStyle } from '../ui/PinnedPhoto';
+import { Portrait, type PortraitStyle } from '../ui/Portrait';
+import { StatusDot } from '../ui/StatusDot';
+
+import { EASE } from '../../lib/motion';
+
+const PRINT_STYLES: PhotoStyle[] = ['pinned', 'taped', 'sticky', 'clipped', 'stacked'];
+
+const HEADLINE: React.ReactNode[] = [
+  'I build backend systems',
+  <>
+    that <em className="text-forest">stay up</em> when it
+  </>,
+  'matters.',
+];
+
+/** Each headline line slides up from behind a mask, staggered. */
+const Line = ({ children, i }: { children: React.ReactNode; i: number }) => (
+  <span className="block overflow-hidden pb-[0.06em]">
+    <motion.span
+      className="block"
+      initial={{ y: '105%' }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.9, ease: EASE, delay: 0.1 + i * 0.09 }}
+    >
+      {children}
+    </motion.span>
+  </span>
+);
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, ease: EASE, delay },
+});
 
 export const Hero = () => {
+  const gh = useGitHubStats();
+
+  const stats = [
+    { value: '3×', label: 'AWS Certified' },
+    { value: '700+', label: 'DSA problems solved' },
+    { value: '1750', label: 'LeetCode contest rating' },
+    {
+      value: (
+        <span className="inline-flex items-baseline gap-1.5">
+          {gh.totalStars}
+          <Star className="h-4 w-4 -translate-y-0.5 fill-forest text-forest" aria-hidden />
+        </span>
+      ),
+      label: gh.live ? 'GitHub stars · live' : 'GitHub stars',
+    },
+  ];
+
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-white">
-      {/* Background decorations */}
-      <div className="absolute top-0 right-0 -z-10 w-[800px] h-[800px] bg-teal-50 rounded-full blur-3xl opacity-50 translate-x-1/2 -translate-y-1/4" />
-      <div className="absolute bottom-0 left-0 -z-10 w-[600px] h-[600px] bg-cyan-50 rounded-full blur-3xl opacity-50 -translate-x-1/3 translate-y-1/4" />
+    <section id="top" className="relative pt-28 md:pt-36">
+      <div className="container-page">
+        <div className="grid grid-cols-1 items-end gap-12 md:grid-cols-[1fr_270px] lg:grid-cols-[1fr_310px] lg:gap-20">
+          <div>
+            <motion.p {...fadeUp(0)} className="label mb-6 flex items-center gap-2.5">
+              <StatusDot />
+              {PROFILE.eyebrow}
+            </motion.p>
 
-      <div className="max-w-4xl mx-auto px-6 w-full flex flex-col items-center text-center">
-
-        {/* Main Content */}
-        <div className="space-y-8 z-10 w-full flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center"
-          >
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight mb-4 mt-8">
-              Ben <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-cyan-500">Gregory John</span>
+            <h1 className="font-serif text-[44px] leading-[1.02] tracking-[-0.015em] text-ink sm:text-6xl lg:text-[76px]">
+              {HEADLINE.map((line, i) => (
+                <Line key={i} i={i}>
+                  {line}
+                </Line>
+              ))}
             </h1>
 
-            <div className="h-12 md:h-16 flex items-center justify-center mt-2">
-              <TypeAnimation
-                sequence={[
-                  'Backend Systems Engineer',
-                  2000,
-                  'CloudOps Architect',
-                  2000,
-                  '3x AWS Certified',
-                  2000,
-                  'Building Scalable Systems',
-                  2000,
-                  'Designing Reliable Infrastructure',
-                  2000
-                ]}
-                wrapper="h2"
-                speed={50}
-                className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-700 font-fira"
-                repeat={Infinity}
-              />
-            </div>
+            <motion.p {...fadeUp(0.45)} className="mt-7 max-w-xl text-[17px] leading-relaxed text-muted">
+              {PROFILE.lede}
+            </motion.p>
 
-            <p className="text-lg text-slate-600 max-w-2xl leading-relaxed mt-6 text-center">
-              I design and build scalable backend systems and cloud-native infrastructure, focusing on reliability, performance, and clean engineering practices.
-            </p>
-          </motion.div>
+            <motion.div {...fadeUp(0.55)} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href="#work"
+                className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors duration-200 hover:bg-forest"
+              >
+                Selected work
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
+              <ul className="flex items-center gap-5">
+                {SOCIALS.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors hover:text-ink">
+                      {s.icon && <BrandIcon icon={s.icon} className="h-4 w-4 text-muted" />}
+                      {s.label}
+                      <ArrowUpRight size={13} className="text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
 
-          <motion.div
-            className="flex flex-wrap gap-4 pt-4 justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <a href="#projects" className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-8 py-3.5 rounded-lg font-medium hover:shadow-lg hover:shadow-teal-500/30 transition-all hover:-translate-y-1 flex items-center group">
-              View My Work
-              <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-            <a href="#contact" className="border-2 border-slate-200 text-slate-700 px-8 py-3.5 rounded-lg font-medium hover:border-teal-500 hover:text-teal-600 hover:bg-teal-50/50 transition-all hover:-translate-y-1 flex items-center">
-              Let's Connect
-            </a>
-          </motion.div>
-
-          <motion.div
-            className="flex items-center justify-center gap-6 pt-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <SocialLink href="https://github.com/BenGJ10" icon={<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" className="w-6 h-6" />} label="GitHub" delay={0} />
-            <SocialLink href="https://linkedin.com/in/bengj10" icon={<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn" className="w-6 h-6" />} label="LinkedIn" delay={0.1} />
-            <SocialLink href="https://leetcode.com/bengj10" icon={<img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/leet-code.svg" alt="LeetCode" className="w-6 h-6" />} label="LeetCode" delay={0.2} />
-            <SocialLink href="mailto:bengregoryjohn2005@gmail.com" icon={<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail" className="w-6 h-6" />} label="Email" delay={0.3} />
-          </motion.div>
+          {PRINT_STYLES.includes(PROFILE.photoStyle as PhotoStyle) ? (
+            <PinnedPhoto src={profileImg} alt={`Portrait of ${PROFILE.name}`} variant={PROFILE.photoStyle as PhotoStyle} />
+          ) : (
+            <Portrait
+              src={profileImg}
+              alt={`Portrait of ${PROFILE.name}`}
+              variant={PROFILE.photoStyle as PortraitStyle}
+              name={PROFILE.name}
+              role="Software Developer"
+            />
+          )}
         </div>
-      </div>
 
+        <motion.dl {...fadeUp(0.7)} className="mt-16 grid grid-cols-2 border-t border-rule md:mt-20 md:grid-cols-4">
+          {stats.map((s, i) => (
+            <div key={s.label} className={`py-5 md:py-6 ${i % 2 === 1 ? 'pl-5 md:pl-0' : ''} ${i > 1 ? 'border-t border-rule md:border-t-0' : ''}`}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="font-serif text-[34px] leading-none text-ink md:text-[40px]">{s.value}</dd>
+              <dd className="mt-2 text-[13px] text-muted">{s.label}</dd>
+            </div>
+          ))}
+        </motion.dl>
+      </div>
     </section>
   );
 };
-
-const SocialLink = ({ href, icon, label, delay = 0 }: { href: string; icon: React.ReactNode; label: string; delay?: number }) => (
-  <motion.div
-    animate={{ y: [0, -6, 0] }}
-    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay }}
-  >
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="w-12 h-12 flex items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-slate-500 hover:text-teal-500 hover:bg-teal-50 hover:-translate-y-1 hover:shadow-lg transition-all"
-    >
-      {icon}
-    </a>
-  </motion.div>
-);

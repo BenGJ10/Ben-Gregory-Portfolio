@@ -21,7 +21,8 @@ This portfolio is designed to reflect a strong focus on **backend systems, cloud
 | Build Tool   | Vite                                 |
 | Styling      | Tailwind CSS                         |
 | Animation    | Framer Motion                        |
-| 3D Rendering | Three.js with React Three Fiber      |
+| Fonts        | Instrument Serif, Inter, JetBrains Mono (self-hosted via @fontsource) |
+| Icons        | Simple Icons (generated locally), Lucide |
 
 ---
 
@@ -41,11 +42,13 @@ This setup ensures high availability, fast load times, and reliable global acces
 
 * Fully responsive, single-page application
 
-* Smooth animations and interactive UI using Framer Motion
+* "Paper & Ink" design system with a single accent colour, editorial typography and restrained motion
 
-* 3D elements integrated with Three.js for enhanced visual experience
+* Architecture diagram for every project, generated from data so all figures share one format
 
-* Modular and maintainable component-based architecture
+* Live GitHub star and fork counts for open-source notes, with cached fallbacks
+
+* All content kept in typed data files under `src/data/`
 
 * Optimized build and asset delivery via Vite and CloudFront
 
@@ -55,11 +58,15 @@ This setup ensures high availability, fast load times, and reliable global acces
 
 ```
 src/
-├── components/       # Reusable UI sections (Skills, Projects, Certifications, etc.)
-├── data/             # Centralized content and configuration
-├── assets/           # Static assets
-├── hooks/            # Custom React hooks
-└── utils/            # Helper functions
+├── components/
+│   ├── layout/       # Navbar, Footer
+│   ├── sections/     # Hero, About, Experience, Projects, OpenSource, Skills, Credentials, Contact
+│   └── ui/           # Reveal, SectionHeader, Monogram, BrandIcon, ProjectDiagram
+├── data/             # All site content (profile, projects, skills, credentials…)
+├── lib/              # useGitHubStats, motion helpers
+└── assets/           # Photo, logos, AWS badges, generated brand icons
+scripts/
+└── gen-icons.mjs     # Regenerates src/assets/icons/brands.ts from simple-icons
 ```
 
 ---
