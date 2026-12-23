@@ -4,10 +4,13 @@ import profileImg from '../../assets/bengregory.jpg';
 import { PROFILE, SOCIALS } from '../../data/profile';
 import { useGitHubStats } from '../../lib/useGitHubStats';
 import { BrandIcon } from '../ui/BrandIcon';
-import { PinnedPhoto } from '../ui/PinnedPhoto';
+import { PinnedPhoto, type PhotoStyle } from '../ui/PinnedPhoto';
+import { Portrait, type PortraitStyle } from '../ui/Portrait';
 import { StatusDot } from '../ui/StatusDot';
 
 import { EASE } from '../../lib/motion';
+
+const PRINT_STYLES: PhotoStyle[] = ['pinned', 'taped', 'sticky', 'clipped', 'stacked'];
 
 const HEADLINE: React.ReactNode[] = [
   'I build backend systems',
@@ -99,7 +102,17 @@ export const Hero = () => {
             </motion.div>
           </div>
 
-          <PinnedPhoto src={profileImg} alt={`Portrait of ${PROFILE.name}`} variant={PROFILE.photoStyle} />
+          {PRINT_STYLES.includes(PROFILE.photoStyle as PhotoStyle) ? (
+            <PinnedPhoto src={profileImg} alt={`Portrait of ${PROFILE.name}`} variant={PROFILE.photoStyle as PhotoStyle} />
+          ) : (
+            <Portrait
+              src={profileImg}
+              alt={`Portrait of ${PROFILE.name}`}
+              variant={PROFILE.photoStyle as PortraitStyle}
+              name={PROFILE.name}
+              role="Software Developer"
+            />
+          )}
         </div>
 
         <motion.dl {...fadeUp(0.7)} className="mt-16 grid grid-cols-2 border-t border-rule md:mt-20 md:grid-cols-4">

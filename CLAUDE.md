@@ -35,7 +35,7 @@ React 19, TypeScript, Vite 8, Tailwind CSS v4 (tokens in `src/index.css` `@theme
 ## Content rules
 
 - No phone number anywhere on the site (by decision).
-- Profile photo: `src/assets/bengregory.jpg`, shown in colour (no filters), presented by `<PinnedPhoto>`. The variant is `PROFILE.photoStyle` ('pinned' | 'taped' | 'sticky' | 'clipped' | 'stacked').
+- Profile photo: `src/assets/bengregory.jpg`, shown in colour (no filters), presented by `<PinnedPhoto>`. The style is `PROFILE.photoStyle`: 'card' by decision (formal styles in `<Portrait>`: frame | arch | circle | card | marks | block; playful prints in `<PinnedPhoto>`: pinned | taped | sticky | clipped | stacked).
 - The button text is "Resume", without accents.
 - The contact form posts to formsubmit.co. Keep the `_honey` field.
 

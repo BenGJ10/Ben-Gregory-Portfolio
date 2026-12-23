@@ -1,5 +1,6 @@
 import { github, leetcode, linkedin, type BrandIcon } from '../assets/icons/brands';
 import type { PhotoStyle } from '../components/ui/PinnedPhoto';
+import type { PortraitStyle } from '../components/ui/Portrait';
 
 export const PROFILE = {
   name: 'Ben Gregory John',
@@ -10,7 +11,8 @@ export const PROFILE = {
   resume: '/Ben Gregory CV.pdf',
   githubUser: 'BenGJ10',
   /** How the hero portrait is presented: 'pinned' | 'taped' | 'sticky' | 'clipped' | 'stacked'. */
-  photoStyle: 'pinned' as PhotoStyle,
+  /** Playful prints: pinned | taped | sticky | clipped | stacked. Formal: frame | arch | circle | card | marks | block. */
+  photoStyle: 'card' as PhotoStyle | PortraitStyle,
   // Hero
   eyebrow: 'Incoming Software Developer · Broadridge',
   lede:
